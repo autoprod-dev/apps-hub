@@ -172,6 +172,16 @@
       "url": null,
       "icon": "🍳",
       "accent": "#c084fc"
+    },
+    {
+      "id": "achiever",
+      "name": "Achiever",
+      "description": "Speak or type a goal and get a step-by-step plan that favours a high chance of success, with as much as possible automated or handed off.",
+      "status": "Prototype",
+      "category": "Tools",
+      "url": null,
+      "icon": "🏆",
+      "accent": "#eab308"
     }
   ]
 }
