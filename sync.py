@@ -15,6 +15,19 @@ PATTERN = re.compile(
 )
 
 
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+
+
+def with_notrack(url):
+    """Append notrack=1 so owner visits from this launcher are not counted as customers."""
+    if not url or not str(url).startswith(("http://", "https://")):
+        return url
+    p = urlsplit(url)
+    q = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True) if k != "notrack"]
+    q.append(("notrack", "1"))
+    return urlunsplit((p.scheme, p.netloc, p.path, urlencode(q, doseq=True), p.fragment))
+
+
 def main() -> None:
     data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
     if "programs" not in data or not isinstance(data["programs"], list):
@@ -27,6 +40,9 @@ def main() -> None:
             raise SystemExit(
                 f"{item['name']}: status must be Live, Test or Prototype (got {item['status']!r})"
             )
+    for item in data["programs"]:
+        if item.get("url"):
+            item["url"] = with_notrack(item["url"])
     payload = json.dumps(data, ensure_ascii=False, indent=2)
     html = HTML_PATH.read_text(encoding="utf-8")
     if not PATTERN.search(html):
