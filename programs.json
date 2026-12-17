@@ -1,7 +1,7 @@
 {
   "title": "Launchpad",
   "subtitle": "Every program, one tap away",
-  "updated": "2026-12-08",
+  "updated": "2026-12-18",
   "programs": [
     {
       "id": "weightclass",
@@ -62,6 +62,17 @@
       "url": "https://autoprod-dev.github.io/ap-static/7cbc21c21d4ccb7798c5166c64d226de/?notrack=1",
       "icon": "🧊",
       "accent": "#1d7fd1"
+    },
+    {
+      "id": "lola-jings",
+      "name": "Lola Jing's",
+      "description": "Filipino catering hub: smart dish listing from photos or menus, stock, preorders, kitchen prep, client boutique and socials.",
+      "status": "Test",
+      "category": "Work & Kitchen",
+      "url": "https://autoprod-dev.github.io/ap-static/8b23b357105551bda0a04ecf8905fd13/",
+      "icon": "🍲",
+      "accent": "#1f6b3a",
+      "added": "2026-12-18"
     }
   ]
 }
